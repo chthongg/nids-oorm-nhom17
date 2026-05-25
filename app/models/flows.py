@@ -11,6 +11,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
 )
+from sqlalchemy.dialects import postgresql
 from sqlalchemy.sql import func
 from sqlmodel import Field, SQLModel
 
@@ -122,9 +123,9 @@ class Flow(SQLModel, table=True):
         sa_column=Column(BigInteger, ForeignKey("import_batches.batch_id"), nullable=False)
     )
     cic_flow_id: str | None = Field(default=None, sa_column=Column(String(255)))
-    source_ip: str | None = Field(default=None, sa_column=Column(String(64)))
+    source_ip: str | None = Field(default=None, sa_column=Column(postgresql.INET()))
     source_port: int | None = Field(default=None, sa_column=Column(Integer))
-    destination_ip: str | None = Field(default=None, sa_column=Column(String(64)))
+    destination_ip: str | None = Field(default=None, sa_column=Column(postgresql.INET()))
     destination_port: int | None = Field(default=None, sa_column=Column(Integer))
     protocol: int | None = Field(default=None, sa_column=Column(Integer))
     flow_timestamp: datetime | None = Field(default=None, sa_column=Column(DateTime(timezone=True)))

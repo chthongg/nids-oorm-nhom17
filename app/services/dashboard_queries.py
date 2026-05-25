@@ -148,7 +148,9 @@ def flows(
         filters.append("f.protocol = :protocol")
         params["protocol"] = protocol
     if q:
-        filters.append("(f.source_ip ilike :q or f.destination_ip ilike :q or f.cic_flow_id ilike :q)")
+        filters.append(
+            "(f.source_ip::text ilike :q or f.destination_ip::text ilike :q or f.cic_flow_id ilike :q)"
+        )
         params["q"] = f"%{q}%"
     where_clause = " and ".join(filters)
     order_clause = "f.flow_timestamp desc nulls last, f.flow_id desc" if sort == "latest" else "f.flow_id"
