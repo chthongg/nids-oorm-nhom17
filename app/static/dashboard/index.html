@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIDS Baseline - Overview</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link href="/vendor/sb-admin/css/styles.css" rel="stylesheet" />
+    <link href="/dashboard/dashboard.css" rel="stylesheet" />
+</head>
+<body class="sb-nav-fixed" data-page="overview">
+<div id="dashboardShell"></div>
+<template id="pageTemplate">
+    <h1 class="mt-4">Overview</h1>
+    <p class="small-muted">Demo data: import batch 2, prediction batch 3. Stratified sample is for reproducible demo coverage, not natural CIC-IDS2017 distribution.</p>
+    <div id="pageStatus"></div>
+    <div class="row">
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-primary text-white mb-4">
+                <div class="card-body"><div class="metric-label text-white-50">Total Flows</div><div id="flowsCount" class="metric-value">...</div></div>
+                <div class="card-footer d-flex align-items-center justify-content-between"><a class="small text-white stretched-link" href="/dashboard/flows.html?import_batch_id=2">View Flows</a><div class="small text-white">&rsaquo;</div></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning text-white mb-4">
+                <div class="card-body"><div class="metric-label text-white-50">Open Alerts</div><div id="openAlertsCount" class="metric-value">...</div></div>
+                <div class="card-footer d-flex align-items-center justify-content-between"><a class="small text-white stretched-link" href="/dashboard/alerts.html?import_batch_id=2&prediction_batch_id=3&status=open">View Alerts</a><div class="small text-white">&rsaquo;</div></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-danger text-white mb-4">
+                <div class="card-body"><div class="metric-label text-white-50">Open Critical Alerts</div><div id="openCriticalAlertsCount" class="metric-value">...</div></div>
+                <div class="card-footer d-flex align-items-center justify-content-between"><a class="small text-white stretched-link" href="/dashboard/alerts.html?import_batch_id=2&prediction_batch_id=3&status=open&severity=critical">View Alerts</a><div class="small text-white">&rsaquo;</div></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-success text-white mb-4">
+                <div class="card-body"><div class="metric-label text-white-50">Active Model</div><div id="activeModel" class="metric-value fs-5 metric-value-truncate">...</div></div>
+                <div class="card-footer d-flex align-items-center justify-content-between"><a class="small text-white stretched-link" href="/dashboard/model.html">View Model</a><div class="small text-white">&rsaquo;</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-8">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Latest Flow Preview</span>
+                    <a class="btn btn-sm btn-outline-primary" href="/dashboard/flows.html?import_batch_id=2">View all flows</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0">
+                        <thead><tr><th>Record ID</th><th>Timestamp</th><th>Source</th><th>Destination</th><th>Protocol</th><th>True Label</th><th>Predicted Label</th></tr></thead>
+                        <tbody id="overviewFlowRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4"><div class="card mb-4"><div class="card-header">Alerts By Severity</div><div class="card-body chart-box"><canvas id="severityChart"></canvas></div></div></div>
+    </div>
+    <div class="alert alert-secondary" id="experimentCaveat"></div>
+    <p class="small-muted">Open Critical Alerts are counted from alert severity metadata attached to predicted labels. This is not a Random Forest risk score.</p>
+</template>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/dashboard/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+body {
+    background: #f5f6f8;
+}
+
+.sb-sidenav .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.metric-label {
+    color: #6c757d;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.metric-value-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.small-muted {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.chart-box {
+    height: 280px;
+}
+
+.table-fixed {
+    table-layout: fixed;
+}
+
+.truncate {
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.badge {
+    border-radius: 4px;
+}
+
+.severity-critical,
+.severity-dos-ddos,
+.severity-infiltration {
+    background: #dc3545;
+    color: #fff;
+}
+
+.severity-high,
+.severity-botnet,
+.severity-web-attack,
+.severity-brute-force {
+    background: #d63384;
+    color: #fff;
+}
+
+.severity-medium,
+.severity-portscan {
+    background: #ffc107;
+    color: #212529;
+}
+
+.severity-benign,
+.severity-open,
+.severity-completed {
+    background: #198754;
+    color: #fff;
+}
+
+.severity-failed {
+    background: #6c757d;
+    color: #fff;
+}
+
+.filter-row {
+    gap: 0.75rem;
+}

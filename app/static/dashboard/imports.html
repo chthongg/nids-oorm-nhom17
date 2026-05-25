@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIDS Baseline - Imports</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link href="/vendor/sb-admin/css/styles.css" rel="stylesheet" />
+    <link href="/dashboard/dashboard.css" rel="stylesheet" />
+</head>
+<body class="sb-nav-fixed" data-page="imports">
+<div id="dashboardShell"></div>
+<template id="pageTemplate">
+    <h1 class="mt-4">Imports</h1>
+    <p class="small-muted">Batch 1 is the head Benign-only plumbing sample. Batch 2 is the stratified demo sample.</p>
+    <div id="pageStatus"></div>
+    <div class="card"><div class="table-responsive"><table class="table table-striped table-fixed mb-0">
+        <thead><tr><th>Batch</th><th>Source Type</th><th>Status</th><th>Total</th><th>Imported</th><th>Failed</th><th>Diagnostics</th></tr></thead>
+        <tbody id="importRows"></tbody>
+    </table></div></div>
+</template>
+<script src="/dashboard/dashboard.js"></script>
+</body>
+</html>

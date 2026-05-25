@@ -1,0 +1,44 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Dataset artifacts (keep folder structure only)
+datasets/raw/*
+datasets/processed/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+
+# Trained model artifacts
+models/*
+!models/.gitkeep
+
+# Local environment
+.env
+
+# Internal agent/project working notes
+AGENTS.md
+docs/
+knowledge/
+reports/
+resources/
+superpowers-template/
+
+# Notebook policy for Phase 01
+notebooks/*
+!notebooks/cic-ids2017_EDA.ipynb
+!notebooks/ids_schema.ipynb
+!notebooks/ml_pipeline.ipynb

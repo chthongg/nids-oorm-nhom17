@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIDS Baseline - Alerts</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link href="/vendor/sb-admin/css/styles.css" rel="stylesheet" />
+    <link href="/dashboard/dashboard.css" rel="stylesheet" />
+</head>
+<body class="sb-nav-fixed" data-page="alerts">
+<div id="dashboardShell"></div>
+<template id="pageTemplate">
+    <h1 class="mt-4">Alerts</h1>
+    <p class="small-muted">Alerts are scoped to import batch 2 and prediction batch 3.</p>
+    <div class="d-flex flex-wrap filter-row mb-3">
+        <select id="severityFilter" class="form-select" style="max-width: 180px"><option value="">All severities</option><option>critical</option><option>high</option><option>medium</option></select>
+        <select id="statusFilter" class="form-select" style="max-width: 160px"><option value="">All statuses</option><option>open</option></select>
+        <select id="predictedLabelFilter" class="form-select" style="max-width: 220px" data-label-options><option value="">All predicted labels</option></select>
+        <button class="btn btn-primary" data-refresh="alerts" data-reset-page="alerts">Apply</button>
+    </div>
+    <div id="pageStatus"></div>
+    <p class="small-muted">Total matching alerts: <span id="alertTotal">...</span></p>
+    <div class="card"><div class="table-responsive"><table class="table table-striped mb-0">
+        <thead><tr><th>Severity</th><th>Type</th><th>Source to Destination</th><th>Predicted</th><th>Status</th><th>Created At</th></tr></thead>
+        <tbody id="alertRows"></tbody>
+    </table></div></div>
+    <div class="d-flex align-items-center gap-2 mt-3">
+        <button id="alertPrev" class="btn btn-outline-secondary">Previous</button>
+        <span class="small-muted">Page <span id="alertPage">...</span></span>
+        <button id="alertNext" class="btn btn-outline-secondary">Next</button>
+    </div>
+</template>
+<script src="/dashboard/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIDS Baseline - Model</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link href="/vendor/sb-admin/css/styles.css" rel="stylesheet" />
+    <link href="/dashboard/dashboard.css" rel="stylesheet" />
+</head>
+<body class="sb-nav-fixed" data-page="model">
+<div id="dashboardShell"></div>
+<template id="pageTemplate">
+    <h1 class="mt-4">Model/Experiment</h1>
+    <div id="pageStatus"></div>
+    <div class="row">
+        <div class="col-lg-5"><div class="card mb-4"><div class="card-header">Active Model</div><div class="card-body">
+            <div><strong>Name:</strong> <span id="modelName">...</span></div>
+            <div><strong>Algorithm:</strong> <span id="modelAlgorithm">...</span></div>
+            <div><strong>Features:</strong> <span id="featureCount">...</span></div>
+            <div class="small-muted mt-2" id="artifactPaths"></div>
+        </div></div></div>
+        <div class="col-lg-7"><div class="card mb-4"><div class="card-header">Prediction Batch 3</div><div class="card-body">
+            <div id="predictionBatchSummary">...</div>
+            <div class="small-muted mt-2" id="modelCaveats"></div>
+        </div></div></div>
+    </div>
+    <div class="row">
+        <div class="col-lg-7"><div class="card mb-4"><div class="card-header">True vs Predicted</div><div class="table-responsive"><table class="table table-striped mb-0">
+            <thead><tr><th>True Label</th><th>Predicted Label</th><th>Count</th></tr></thead>
+            <tbody id="truePredRows"></tbody>
+        </table></div></div></div>
+        <div class="col-lg-5"><div class="card mb-4"><div class="card-header">Next Evaluation Metrics</div><table class="table mb-0">
+            <tbody id="metricRows"></tbody>
+        </table></div></div>
+    </div>
+</template>
+<script src="/dashboard/dashboard.js"></script>
+</body>
+</html>
